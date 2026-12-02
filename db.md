@@ -1,10 +1,6 @@
 # Lab 11: Hospital Triage Database Design
 
-Team members: *(your full name and teammates' full names)*
-
 ## Database Schema
-
-![Database Schema](schema.png)
 
 ## 1. Entities Description
 
@@ -29,8 +25,6 @@ Team members: *(your full name and teammates' full names)*
 | user_type | VARCHAR(20) | NOT NULL | 'PATIENT' or 'STAFF' (discriminator) |
 | created_at | TIMESTAMP | DEFAULT CURRENT_TIMESTAMP | When the account was created |
 
-Composite UNIQUE constraint on (name, access_code).
-
 ### STAFF (child of USERS)
 | Attribute | Data Type | Constraints | Description |
 |---|---|---|---|
@@ -46,8 +40,6 @@ Composite UNIQUE constraint on (name, access_code).
 | card_number | VARCHAR(255) | NOT NULL | Health card number |
 | gender | VARCHAR(50) | | Patient gender |
 | date_of_birth | DATE | | Date of birth |
-
-`name` is no longer stored here; it is inherited from USERS.
 
 ### DOCTORS
 | Attribute | Data Type | Constraints | Description |
