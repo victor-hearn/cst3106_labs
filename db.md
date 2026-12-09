@@ -1,8 +1,6 @@
 # Lab 11: Hospital Triage Database Design
 
 ## Database Schema
-![schema](triageDatabaseERD.png)
-
 
 ## 1. Entities Description
 
@@ -32,7 +30,7 @@
 |---|---|---|---|
 | user_id | INT | PRIMARY KEY, FOREIGN KEY -> USERS(user_id) | Same ID as the parent user (shared primary key) |
 | staff_role | VARCHAR(100) | NOT NULL | e.g., Triage Nurse, Administrator |
-| password | VARCHAR(255) | NOT NULL | admin password |
+| password_hash | VARCHAR(255) | NOT NULL | Hashed admin password |
 | is_admin | BOOLEAN | NOT NULL, DEFAULT FALSE | Can view the full patient list |
 
 ### PATIENTS (child of USERS)
@@ -40,9 +38,8 @@
 |---|---|---|---|
 | user_id | INT | PRIMARY KEY, FOREIGN KEY -> USERS(user_id) | Same ID as the parent user (shared primary key) |
 | card_number | VARCHAR(255) | NOT NULL | Health card number |
-| sex | VARCHAR(50) | | Patient sex |
+| gender | VARCHAR(50) | | Patient gender |
 | date_of_birth | DATE | | Date of birth |
-| priority | int |  | Priority level of the patient, based on demographic information |
 
 ### DOCTORS
 | Attribute | Data Type | Constraints | Description |
@@ -51,6 +48,13 @@
 | name | VARCHAR(255) | NOT NULL | Doctor full name |
 | specialty | VARCHAR(255) | | Medical specialty |
 | on_duty | BOOLEAN | NOT NULL, DEFAULT TRUE | Currently working |
+
+### PRIORITIES
+| Attribute | Data Type | Constraints | Description |
+|---|---|---|---|
+| priority_id | INT | PRIMARY KEY, AUTO_INCREMENT | Unique ID of the priority level |
+| description | VARCHAR(255) | NOT NULL | Name/explanation of the level |
+| approximate_time | INT | NOT NULL | Approximate wait time in minutes |
 
 ### ROOMS
 | Attribute | Data Type | Constraints | Description |
