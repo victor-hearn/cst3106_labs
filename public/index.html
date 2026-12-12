@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Emergency Waitlist - Sign In</title>
+    <link rel="stylesheet" href="CSS/styles.css">
+    <link href='https://fonts.googleapis.com/css?family=Inter' rel='stylesheet'>
+    <link href='https://fonts.googleapis.com/css?family=Kalam' rel='stylesheet'>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="app.js"></script>
+</head>
+
+<body>
+    <div id="header">
+        <h1>Emergency Waitlist</h1>
+        <div></div>
+    </div>
+
+    <div class="login_box paper">
+        <h1>Check Your Wait</h1>
+        <div class="field">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" placeholder="John Doe">
+        </div>
+        <div class="field">
+            <label for="identifier">Email or Phone Number</label>
+            <input type="text" id="identifier" placeholder="you@example.com or 613-555-0123">
+            <span class="hint">The unique identifier you gave at registration</span>
+        </div>
+        <div class="field">
+            <label>I am a</label>
+            <div>
+                <input type="radio" name="user_type" id="typePatient" value="PATIENT" onclick="toggleStaff()" checked> Patient
+                <input type="radio" name="user_type" id="typeStaff" value="STAFF" onclick="toggleStaff()"> Staff
+            </div>
+        </div>
+        <div class="field" id="staffPassword">
+            <label for="password">Password</label>
+            <input type="password" id="password">
+        </div>
+        <div class="button_container">
+            <button id="signIn" onclick="signIn()">Sign In</button>
+        </div>
+        <p id="signinError"></p>
+    </div>
+
+    <div id="footer">In an emergency, call 911. Wait times are estimates and may change.</div>
+</body>
+
+</html>

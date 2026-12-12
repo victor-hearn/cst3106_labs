@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Emergency Waitlist - Register Patient</title>
+    <link rel="stylesheet" href="CSS/styles.css">
+    <link href='https://fonts.googleapis.com/css?family=Inter' rel='stylesheet'>
+    <link href='https://fonts.googleapis.com/css?family=Kalam' rel='stylesheet'>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="app.js"></script>
+</head>
+
+<body>
+    <div id="header">
+        <h1>Emergency Waitlist</h1>
+        <div>Nina Staff <a href="admin.html">Dashboard</a> <a href="index.html">Sign Out</a></div>
+    </div>
+
+    <div class="page_container">
+        <div class="paper">
+            <h1>Register Patient</h1>
+            <p id="successMsg" style="text-align: center;">Patient admitted. Identifier: jane@example.com</p>
+            <div class="form_columns">
+                <fieldset>
+                    <legend>Identity</legend>
+                    <div class="field">
+                        <label for="regName">Full Name</label>
+                        <input type="text" id="regName">
+                    </div>
+                    <div class="field">
+                        <label for="regIdentifier">Unique Identifier (email or phone)</label>
+                        <input type="text" id="regIdentifier" placeholder="you@example.com or 613-555-0123">
+                    </div>
+                    <div class="field">
+                        <label for="cardNumber">Health Card Number</label>
+                        <input type="text" id="cardNumber">
+                    </div>
+                </fieldset>
+                <fieldset>
+                    <legend>Details</legend>
+                    <div class="field">
+                        <label for="gender">Gender</label>
+                        <select id="gender">
+                            <option value="">Select</option>
+                            <option>Female</option>
+                            <option>Male</option>
+                            <option>Non-binary</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="dob">Date of Birth</label>
+                        <input type="date" id="dob">
+                    </div>
+                </fieldset>
+                <fieldset>
+                    <legend>Visit</legend>
+                    <div class="field">
+                        <label for="medicalIssue">Medical Issue</label>
+                        <input type="text" id="medicalIssue" maxlength="255">
+                    </div>
+                    <div class="field">
+                        <label for="priority">Priority</label>
+                        <select id="priority">
+                            <option value="1">Critical - immediate</option>
+                            <option value="2">Emergent</option>
+                            <option value="3">Urgent</option>
+                            <option value="4">Less urgent</option>
+                            <option value="5">Non-urgent</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="visitRoom">Room (optional)</label>
+                        <select id="visitRoom">
+                            <option value="">None</option>
+                            <option>Room 4</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="visitDoctor">Doctor (optional)</label>
+                        <select id="visitDoctor">
+                            <option value="">None</option>
+                            <option>Dr. Alice Moreau</option>
+                            <option>Dr. Ben Carter</option>
+                        </select>
+                    </div>
+                </fieldset>
+            </div>
+            <div class="button_container">
+                <a href="admin.html"><button>Cancel</button></a>
+                <button id="admit" onclick="admitPatient()">Admit Patient</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="footer">In an emergency, call 911. Wait times are estimates and may change.</div>
+</body>
+
+</html>

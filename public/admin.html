@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Emergency Waitlist - Dashboard</title>
+    <link rel="stylesheet" href="CSS/styles.css">
+    <link href='https://fonts.googleapis.com/css?family=Inter' rel='stylesheet'>
+    <link href='https://fonts.googleapis.com/css?family=Kalam' rel='stylesheet'>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="app.js"></script>
+</head>
+
+<body>
+    <div id="header">
+        <h1>Emergency Waitlist</h1>
+        <div>Nina Staff, Triage Nurse <a href="register.html">Register Patient</a> <a href="index.html">Sign Out</a></div>
+    </div>
+
+    <div id="assignModal" class="paper">
+        <h2>Assign Room and Doctor</h2>
+        <div class="field">
+            <label for="roomSelect">Room (available only)</label>
+            <select id="roomSelect">
+                <option>Room 4</option>
+            </select>
+        </div>
+        <div class="field">
+            <label for="doctorSelect">Doctor (on duty only)</label>
+            <select id="doctorSelect">
+                <option>Dr. Alice Moreau</option>
+                <option>Dr. Ben Carter</option>
+            </select>
+        </div>
+        <div class="button_container">
+            <button onclick="hideModal()">Cancel</button>
+            <button onclick="hideModal()">Save</button>
+        </div>
+    </div>
+
+    <div class="page_container">
+        <h1>Triage Dashboard</h1>
+        <div class="row">
+            <div class="paper"><p class="stat_label">Waiting</p><div class="stat_value" id="waitingCount">2</div></div>
+            <div class="paper"><p class="stat_label">In Treatment</p><div class="stat_value" id="treatmentCount">1</div></div>
+            <div class="paper"><p class="stat_label">Rooms Free</p><div class="stat_value" id="roomsFree">1 / 4</div></div>
+            <div class="paper"><p class="stat_label">Doctors On Duty</p><div class="stat_value" id="doctorsOn">2</div></div>
+        </div>
+
+        <div class="paper">
+            <div style="display: flex; justify-content: space-around;">
+                <h2>Patient Queue</h2>
+                <div style="display: flex;">
+                    <select id="statusFilter">
+                        <option>All Statuses</option>
+                        <option>Waiting</option>
+                        <option>In Treatment</option>
+                        <option>Treated</option>
+                    </select>
+                    <select id="priorityFilter">
+                        <option>All Priorities</option>
+                        <option>Critical - immediate</option>
+                        <option>Emergent</option>
+                        <option>Urgent</option>
+                        <option>Less urgent</option>
+                        <option>Non-urgent</option>
+                    </select>
+                    <input type="text" id="search" placeholder="Search name or identifier">
+                    <a href="register.html"><button>New Patient</button></a>
+                </div>
+            </div>
+            <table class="queue_table" id="queue">
+                <tr class="titles">
+                    <th>#</th>
+                    <th>Patient</th>
+                    <th>Issue</th>
+                    <th>Priority</th>
+                    <th>Waiting</th>
+                    <th>Status</th>
+                    <th>Room / Doctor</th>
+                    <th>Actions</th>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td class="name">John Doe</td>
+                    <td>Headache</td>
+                    <td><span class="tag emergent">Emergent</span></td>
+                    <td>2h 41m</td>
+                    <td>Waiting</td>
+                    <td>1 / Dr. Moreau</td>
+                    <td><button onclick="showModal()">Assign</button><button>Start</button></td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td class="name">Jane Smith</td>
+                    <td>Cough</td>
+                    <td><span class="tag urgent">Urgent</span></td>
+                    <td>1h 41m</td>
+                    <td>In Treatment</td>
+                    <td>2 / Dr. Moreau</td>
+                    <td><button>Mark Treated</button></td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td class="name">Bob Brown</td>
+                    <td>Fever</td>
+                    <td><span class="tag less_urgent">Less urgent</span></td>
+                    <td>41m</td>
+                    <td>Waiting</td>
+                    <td>3 / Dr. Carter</td>
+                    <td><button onclick="showModal()">Assign</button><button>Start</button></td>
+                </tr>
+                <tr class="treated">
+                    <td>-</td>
+                    <td class="name">Sample Patient</td>
+                    <td>Sprain</td>
+                    <td><span class="tag non_urgent">Non-urgent</span></td>
+                    <td>-</td>
+                    <td>Treated</td>
+                    <td>-</td>
+                    <td></td>
+                </tr>
+            </table>
+            <p>
+                Priority guide:
+                <span class="tag critical">Critical 0 min</span>
+                <span class="tag emergent">Emergent 15 min</span>
+                <span class="tag urgent">Urgent 30 min</span>
+                <span class="tag less_urgent">Less urgent 60 min</span>
+                <span class="tag non_urgent">Non-urgent 120 min</span>
+            </p>
+        </div>
+
+        <div class="row">
+            <div class="paper">
+                <h2>Rooms</h2>
+                <span class="chip occupied">Room 1: Occupied</span>
+                <span class="chip occupied">Room 2: Occupied</span>
+                <span class="chip occupied">Room 3: Occupied</span>
+                <span class="chip available">Room 4: Available</span>
+            </div>
+            <div class="paper">
+                <h2>Doctors</h2>
+                <span class="chip available">Dr. Alice Moreau, Emergency Medicine (On Duty)</span>
+                <span class="chip available">Dr. Ben Carter, Trauma Surgery (On Duty)</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="footer">In an emergency, call 911. Wait times are estimates and may change.</div>
+</body>
+
+</html>

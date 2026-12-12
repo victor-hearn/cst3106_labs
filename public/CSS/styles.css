@@ -1,0 +1,224 @@
+:root {
+    --colour-paper: #F9FBFF;
+    --colour-header: #0b2540;
+    --colour-accent: #0f766e;
+    --colour-critical: #dc2626;
+    --colour-emergent: #ea580c;
+    --colour-urgent: #d97706;
+    --colour-less_urgent: #16a34a;
+    --colour-non_urgent: #2563eb;
+}
+
+html {
+    font-family: 'Inter';
+}
+
+body {
+    background-color: #dfe6ee;
+    margin: 0;
+}
+
+/* header */
+#header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--colour-header);
+    color: white;
+    padding: 0.75rem 1.5rem;
+}
+
+#header h1 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+#header a {
+    color: white;
+    margin-left: 1rem;
+}
+
+#footer {
+    text-align: center;
+    margin-top: 2rem;
+    padding-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+/* paper cards used for every box on the site */
+.paper {
+    background-color: var(--colour-paper);
+    box-shadow: 0.5rem 0.5rem 1.5rem rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(0, 0, 0, 0.1); /* very slight border so the edge of the paper is less harsh */
+    padding: 1rem;
+    border-radius: 0.75rem;
+}
+
+.page_container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin: 2rem auto;
+    width: 90%;
+    max-width: 70rem;
+}
+
+.row {
+    display: flex;
+    justify-content: space-around;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.row .paper {
+    flex: 1;
+    text-align: center;
+}
+
+/* forms */
+.login_box {
+    width: 22rem;
+    margin: 4rem auto;
+}
+
+.login_box h1, .page_container h1 {
+    text-align: center;
+    margin-block: 0.5rem;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1rem;
+}
+
+.field label {
+    font-weight: bold;
+    margin-bottom: 0.25rem;
+}
+
+.field input, .field select {
+    font-family: 'Inter';
+    font-size: 1rem;
+    padding: 0.4rem;
+}
+
+.hint {
+    font-size: 0.8rem;
+    color: #555;
+}
+
+#staffPassword {
+    display: none; /* only shown when Staff is picked */
+}
+
+#signinError {
+    color: var(--colour-critical);
+    text-align: center;
+}
+
+.form_columns {
+    display: flex;
+    justify-content: space-around;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.form_columns fieldset {
+    flex: 1;
+    min-width: 14rem;
+}
+
+button {
+    font-family: 'Inter';
+    font-size: 1rem;
+    padding: 0.4rem 0.9rem;
+    cursor: pointer;
+}
+
+.button_container {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+/* patient wait time */
+.wait_time {
+    font-family: 'Kalam';
+    color: #000050;
+    font-size: 4rem;
+}
+
+.stat_label {
+    font-size: 0.9rem;
+    color: #555;
+}
+
+.stat_value {
+    font-family: 'Kalam';
+    color: #000050;
+    font-size: 1.6rem;
+}
+
+/* priority and status tags */
+.tag {
+    color: white;
+    padding: 0.1rem 0.6rem;
+    border-radius: 0.75rem;
+    font-size: 0.85rem;
+}
+
+.critical { background-color: var(--colour-critical); }
+.emergent { background-color: var(--colour-emergent); }
+.urgent { background-color: var(--colour-urgent); }
+.less_urgent { background-color: var(--colour-less_urgent); }
+.non_urgent { background-color: var(--colour-non_urgent); }
+
+/* queue table */
+.queue_table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.queue_table td, .queue_table th {
+    border: 0.1rem solid black;
+    text-align: center;
+    padding: 0.4rem;
+}
+
+.queue_table .titles {
+    background-color: rgba(0, 0, 0, 0.08);
+}
+
+.queue_table .treated {
+    color: #999;
+}
+
+.name {
+    font-family: 'Kalam';
+    color: #000050;
+    font-size: 1.2rem;
+}
+
+/* rooms and doctors */
+.chip {
+    display: inline-block;
+    border: 0.1rem solid black;
+    border-radius: 0.5rem;
+    padding: 0.4rem 0.8rem;
+    margin: 0.25rem;
+}
+
+.available { background-color: #d9f7e3; }
+.occupied { background-color: #fbd9d9; }
+
+/* assign popup, hidden until showModal() runs */
+#assignModal {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: none;
+    width: 20rem;
+}

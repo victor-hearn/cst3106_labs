@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Emergency Waitlist - My Wait</title>
+    <link rel="stylesheet" href="CSS/styles.css">
+    <link href='https://fonts.googleapis.com/css?family=Inter' rel='stylesheet'>
+    <link href='https://fonts.googleapis.com/css?family=Kalam' rel='stylesheet'>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="app.js"></script>
+</head>
+
+<body>
+    <div id="header">
+        <h1>Emergency Waitlist</h1>
+        <div>Hi, John Doe <a href="index.html">Sign Out</a></div>
+    </div>
+
+    <div class="page_container">
+        <h1>Your Visit</h1>
+        <div class="row">
+            <div class="paper">
+                <p class="stat_label">Estimated Wait</p>
+                <div class="wait_time" id="waitTime">15 min</div>
+                <span class="tag emergent" id="priorityTag">Emergent</span>
+            </div>
+            <div class="paper">
+                <p class="stat_label">Status</p>
+                <div class="stat_value" id="visitStatus">Waiting</div>
+                <p class="stat_label">Waiting &rarr; In Treatment &rarr; Treated</p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="paper">
+                <p class="stat_label">Arrived</p>
+                <div class="stat_value" id="arrival">08:00</div>
+            </div>
+            <div class="paper">
+                <p class="stat_label">Queue Position</p>
+                <div class="stat_value" id="position">2</div>
+            </div>
+            <div class="paper">
+                <p class="stat_label">Room</p>
+                <div class="stat_value" id="room">1</div>
+            </div>
+            <div class="paper">
+                <p class="stat_label">Doctor</p>
+                <div class="stat_value" id="doctor">Dr. Moreau</div>
+            </div>
+        </div>
+        <p id="lastUpdated" style="text-align: center;">Updated 10:42:05, refreshes automatically</p>
+    </div>
+
+    <div id="footer">In an emergency, call 911. Wait times are estimates and may change.</div>
+</body>
+
+</html>
