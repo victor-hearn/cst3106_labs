@@ -9,19 +9,18 @@ USE hospital_triage;
 CREATE TABLE USERS (
   user_id     INT AUTO_INCREMENT PRIMARY KEY,
   name        VARCHAR(255) NOT NULL,
-  access_code CHAR(3)      NOT NULL,
+  identifier VARCHAR(255) NOT NULL,
   user_type   VARCHAR(20)  NOT NULL,
   created_at  TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  CONSTRAINT uq_users_name_code UNIQUE (name, access_code),
-  CONSTRAINT chk_users_type CHECK (user_type IN ('PATIENT', 'STAFF')),
-  CONSTRAINT chk_users_code CHECK (access_code REGEXP '^[A-Za-z]{3}$')
+  CONSTRAINT uq_users_name_code UNIQUE (name, identifier),
+  CONSTRAINT chk_users_type CHECK (user_type IN ('PATIENT', 'STAFF'))
 );
 
 -- Child of USERS
 CREATE TABLE STAFF (
   user_id       INT PRIMARY KEY,
   staff_role    VARCHAR(100) NOT NULL,
-  password_hash VARCHAR(255) NOT NULL,
+  pass VARCHAR(255) NOT NULL,
   is_admin      BOOLEAN      NOT NULL DEFAULT FALSE,
   CONSTRAINT fk_staff_user FOREIGN KEY (user_id)
     REFERENCES USERS(user_id) ON DELETE CASCADE ON UPDATE CASCADE
@@ -95,10 +94,10 @@ INSERT INTO DOCTORS (name, specialty) VALUES
   ('Dr. Alice Moreau', 'Emergency Medicine'),
   ('Dr. Ben Carter',   'Trauma Surgery');
 
-INSERT INTO USERS (name, access_code, user_type) VALUES
-  ('John Doe','JDO','PATIENT'), ('Jane Smith','JSM','PATIENT'), ('Bob Brown','BBR','PATIENT'),
-  ('Nina Staff','NST','STAFF');
-INSERT INTO STAFF (user_id, staff_role, password_hash, is_admin) VALUES (4,'Triage Nurse','placeholder',TRUE);
+INSERT INTO USERS (name, identifier, user_type) VALUES
+  ('John Doe','john.doe@gmail.com','PATIENT'), ('Jane Smith','jsmith@yahoo.com','PATIENT'), ('Bob Brown','bbr@icloud.com','PATIENT'),
+  ('Nina Staff','Nina@hospital.ca','STAFF');
+INSERT INTO STAFF (user_id, staff_role, pass, is_admin) VALUES (4,'Triage Nurse','placeholder',TRUE);
 INSERT INTO PATIENTS (user_id, card_number, gender, date_of_birth) VALUES
   (1,'CN001','Male','1980-01-01'), (2,'CN002','Female','1990-02-02'), (3,'CN003','Male','1975-03-03');
 INSERT INTO VISITS (patient_id, priority_id, room_id, doctor_id, triaged_by, medical_issue, arrival_time) VALUES
@@ -107,3 +106,5 @@ INSERT INTO VISITS (patient_id, priority_id, room_id, doctor_id, triaged_by, med
   (3,4,3,2,4,'Fever','2026-12-08 10:00:00');
   
   select * from priorities;
+  
+  select * from patients p join users u on p.user_id = u.user_id join visits v on p.user_id = v.patient_id;

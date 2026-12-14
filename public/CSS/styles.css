@@ -150,6 +150,10 @@ button {
     font-size: 4rem;
 }
 
+#welcome_msg {
+    display: inline;
+}
+
 .stat_label {
     font-size: 0.9rem;
     color: #555;
