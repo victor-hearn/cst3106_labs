@@ -52,7 +52,7 @@ app.post('/login', async (req, res) => {
         const user = rows[0];
 
         if (user.user_type === 'STAFF') {
-            const passwordMatches = await compare(password, user.pass);
+            // const passwordMatches = password === user.pass;
             if (data.password !== user.pass) {
                 return failed();
             }
