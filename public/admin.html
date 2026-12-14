@@ -9,12 +9,14 @@
     <link href='https://fonts.googleapis.com/css?family=Kalam' rel='stylesheet'>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script src="app.js"></script>
+    <script src="admin.js"></script>
 </head>
 
-<body>
+<body onload="loadAdminPage()">
     <div id="header">
         <h1>Emergency Waitlist</h1>
-        <div>Nina Staff, Triage Nurse <a href="register.html">Register Patient</a> <a href="index.html">Sign Out</a></div>
+        <span id="userName"></span>, <span id="userRole"></span> <a href="register.html">Register Patient</a> <a
+            href="index.html">Sign Out</a>
     </div>
 
     <div id="assignModal" class="paper">
@@ -34,39 +36,46 @@
         </div>
         <div class="button_container">
             <button onclick="hideModal()">Cancel</button>
-            <button onclick="hideModal()">Save</button>
+            <button onclick="saveAssignment()">Save</button>
         </div>
     </div>
 
     <div class="page_container">
         <h1>Triage Dashboard</h1>
         <div class="row">
-            <div class="paper"><p class="stat_label">Waiting</p><div class="stat_value" id="waitingCount">2</div></div>
-            <div class="paper"><p class="stat_label">In Treatment</p><div class="stat_value" id="treatmentCount">1</div></div>
-            <div class="paper"><p class="stat_label">Rooms Free</p><div class="stat_value" id="roomsFree">1 / 4</div></div>
-            <div class="paper"><p class="stat_label">Doctors On Duty</p><div class="stat_value" id="doctorsOn">2</div></div>
+            <div class="paper">
+                <p class="stat_label">Waiting</p>
+                <div class="stat_value" id="waitingCount">2</div>
+            </div>
+            <div class="paper">
+                <p class="stat_label">In Treatment</p>
+                <div class="stat_value" id="treatmentCount">1</div>
+            </div>
+            <div class="paper">
+                <p class="stat_label">Rooms Free</p>
+                <div class="stat_value" id="roomsFree">1 / 4</div>
+            </div>
+            <div class="paper">
+                <p class="stat_label">Doctors On Duty</p>
+                <div class="stat_value" id="doctorsOn">2</div>
+            </div>
         </div>
 
         <div class="paper">
             <div style="display: flex; justify-content: space-around;">
                 <h2>Patient Queue</h2>
                 <div style="display: flex;">
-                    <select id="statusFilter">
-                        <option>All Statuses</option>
-                        <option>Waiting</option>
-                        <option>In Treatment</option>
-                        <option>Treated</option>
+                    <select id="statusFilter" onchange="loadQueue()">
+                        <option value="">All Statuses</option>
+                        <option value="WAITING">Waiting</option>
+                        <option value="IN_TREATMENT">In Treatment</option>
+                        <option value="TREATED">Treated</option>
                     </select>
-                    <select id="priorityFilter">
-                        <option>All Priorities</option>
-                        <option>Critical - immediate</option>
-                        <option>Emergent</option>
-                        <option>Urgent</option>
-                        <option>Less urgent</option>
-                        <option>Non-urgent</option>
+                    <select id="priorityFilter" onchange="loadQueue()">
+                        <option value="">All Priorities</option>
                     </select>
-                    <input type="text" id="search" placeholder="Search name or identifier">
-                    <a href="register.html"><button>New Patient</button></a>
+                    <input type="text" id="search" placeholder="Search name or identifier" oninput="loadQueue()">
+                    <label><input type="checkbox" id="showTreated" onchange="loadQueue()"> Show treated</label>
                 </div>
             </div>
             <table class="queue_table" id="queue">
